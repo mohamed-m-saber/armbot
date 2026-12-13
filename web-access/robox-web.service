@@ -1,0 +1,18 @@
+[Unit]
+Description=Robox web access: browser page on port 6080 (noVNC + websockify)
+Wants=robox-web-vnc.service
+After=robox-web-vnc.service
+StartLimitIntervalSec=0
+
+[Service]
+# Serves the login page + noVNC on port 6080 and forwards the browser's
+# connection to the local-only VNC server. The password is a websockify
+# token: each line of the tokens file is "<password>: 127.0.0.1:5901".
+# The file is re-read on every connection, so changing the password
+# (set-password.sh) needs no restart.
+ExecStart=/usr/bin/websockify --web %h/.local/share/robox-web/www --token-plugin TokenFile --token-source %h/.config/robox-web/tokens 6080
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

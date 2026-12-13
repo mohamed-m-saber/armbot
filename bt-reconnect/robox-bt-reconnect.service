@@ -1,0 +1,11 @@
+[Unit]
+Description=Robox: reconnect trusted Bluetooth speaker when it is switched on
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=%h/armbot_docker/bt-reconnect/bt-reconnect.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

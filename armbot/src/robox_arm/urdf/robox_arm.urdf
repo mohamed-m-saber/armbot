@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="robox_arm">
+  
+
+
+    <!-- Add this after link_five -->
+<link name="ik_frame">
+  <!-- This can be empty or have minimal inertial properties -->
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <mass value="0.001" />
+    <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+  </inertial>
+</link>
+
+<joint name="link_five_to_ik_frame" type="fixed">
+  <origin xyz="0.0 0.0 0.09" rpy="0 0 0" />
+  <parent link="link_five" />
+  <child link="ik_frame" />
+</joint>
+
+
+  <!-- World link (fixed reference frame) -->
+  <link name="world"/>
+  
+  <!-- Fixed joint connecting world to base_link -->
+  <joint name="world_to_base" type="fixed">
+    <origin xyz=" -0.09973 0.100 0.02" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+  
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0136194465902202 4.35342139423697E-05 0.0337305297900393"
+        rpy="0 0 0" />
+      <mass
+        value="0.482584415061222" />
+      <inertia
+        ixx="0.00052699553717571"
+        ixy="1.16368832233302E-08"
+        ixz="9.40544413059254E-06"
+        iyy="0.000632024216566525"
+        iyz="5.50341790974216E-09"
+        izz="0.00108620000165731" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link_one">
+    <inertial>
+      <origin
+        xyz="0.00705011484096151 3.03100777858349E-05 0.0248111649820133"
+        rpy="0 0 0" />
+      <mass
+        value="0.0505899882850458" />
+      <inertia
+        ixx="1.20595582368723E-05"
+        ixy="-4.38777274535836E-08"
+        ixz="1.37949259818035E-07"
+        iyy="1.12501870013996E-05"
+        iyz="-7.74791899295973E-10"
+        izz="2.04896677938497E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.0 0.4 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_one"
+    type="revolute">
+    <origin
+      xyz="0 0 0.0458000000000003"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link_one" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_two">
+    <inertial>
+      <origin
+        xyz="-0.00427229188717569 -0.0273700000000002 0.05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0908615804993142" />
+      <inertia
+        ixx="0.000128263599389501"
+        ixy="-1.47309684060894E-19"
+        ixz="-3.43158755813074E-20"
+        iyy="8.28378460111E-05"
+        iyz="5.1884319607908E-21"
+        izz="5.96213255219203E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.0 0.4 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_two"
+    type="revolute">
+    <origin
+      xyz="0.0190521356237304 0.0282899999999998 0.0314549999999998"
+      rpy="0 0 0" />
+    <parent
+      link="link_one" />
+    <child
+      link="link_two" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.12"
+      upper="1.12"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_three">
+    <inertial>
+      <origin
+        xyz="-0.00144711160285187 -0.0282080895821405 0.0449912676969798"
+        rpy="0 0 0" />
+      <mass
+        value="0.0799163460474071" />
+      <inertia
+        ixx="3.07167119383801E-05"
+        ixy="-2.1619200531929E-09"
+        ixz="-4.06442815825526E-09"
+        iyy="2.13367403970388E-05"
+        iyz="8.18072631237944E-11"
+        izz="1.52611081559873E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.0 0.4 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_three"
+    type="revolute">
+    <origin
+      xyz="0 0 0.1"
+      rpy="0 0 0" />
+    <parent
+      link="link_two" />
+    <child
+      link="link_three" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_four">
+    <inertial>
+      <origin
+        xyz="0.000145813194771513 -0.0274121177764813 0.0470959869560891"
+        rpy="0 0 0" />
+      <mass
+        value="0.0619571222790499" />
+      <inertia
+        ixx="3.81222806608965E-05"
+        ixy="-1.33966835437907E-09"
+        ixz="-2.7243494008803E-07"
+        iyy="3.14884291025316E-05"
+        iyz="5.06983151623873E-08"
+        izz="2.6752256941602E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.0 0.4 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_four"
+    type="revolute">
+    <origin
+      xyz="0 0 0.0899999999999998"
+      rpy="0 0 0" />
+    <parent
+      link="link_three" />
+    <child
+      link="link_four" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_five">
+    <inertial>
+      <origin
+        xyz="-0.00541088743105855 0.000825613960973651 0.0253260589957123"
+        rpy="0 0 0" />
+      <mass
+        value="0.0667568543101348" />
+      <inertia
+        ixx="2.03086083513513E-05"
+        ixy="-1.02676749737434E-09"
+        ixz="9.64129370372411E-07"
+        iyy="1.07377485306389E-05"
+        iyz="-2.0095154042776E-07"
+        izz="1.24875843574059E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_five"
+    type="revolute">
+    <origin
+      xyz="-0.00999999999999977 -0.0273699999999998 0.0713000000000001"
+      rpy="0 0 0" />
+    <parent
+      link="link_four" />
+    <child
+      link="link_five" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_six">
+    <inertial>
+      <origin
+        xyz="7.0416409981601E-09 -0.00538295031233155 -0.0219879956622221"
+        rpy="0 0 0" />
+      <mass
+        value="0.0100926857205057" />
+      <inertia
+        ixx="3.69526754574354E-06"
+        ixy="-1.11193489340633E-13"
+        ixz="6.64808081018947E-13"
+        iyy="3.84164503737537E-06"
+        iyz="1.94557811547589E-07"
+        izz="3.61559746771415E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_six"
+    type="prismatic">
+    <origin
+      xyz="-0.0124999999999999 -0.0322959025242403 0.113925308883539"
+      rpy="0 0 0" />
+    <parent
+      link="link_five" />
+    <child
+      link="link_six" />
+    <axis
+      xyz="0 -0.994576407261666 -0.104008509836822" />
+    <limit
+      lower="-0.03"
+      upper="0"
+      effort="1"
+      velocity="1" />
+  </joint>
+  <link
+    name="link_seven">
+    <inertial>
+      <origin
+        xyz="-7.04164128482315E-09 0.00538295031234309 -0.0219879956622192"
+        rpy="0 0 0" />
+      <mass
+        value="0.0100926857205057" />
+      <inertia
+        ixx="3.69526754574355E-06"
+        ixy="-1.11193489490628E-13"
+        ixz="-6.64808082425661E-13"
+        iyy="3.84164503737558E-06"
+        iyz="-1.94557811545777E-07"
+        izz="3.61559746771212E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link7.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robox_arm/meshes/link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_seven"
+    type="prismatic">
+    <origin
+      xyz="-0.0125000000000002 0.0320459025241995 0.113925308883549"
+      rpy="0 0 0" />
+    <parent
+      link="link_five" />
+    <child
+      link="link_seven" />
+    <axis
+      xyz="0 0.99457640726172 -0.104008509836308" />
+    <limit
+      lower="-0.03"
+      upper="0"
+      effort="1"
+      velocity="1" />
+  </joint>
+</robot>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Armbot
+Comment=Build/attach and launch the Armbot robotic arm container
+# Runs in a terminal so you can see xhost/docker output, and pauses at the
+# end so the terminal doesn't close before you can read it.
+Exec=bash -c "/home/armbot/armbot_docker/run.sh; echo; read -p 'Press Enter to close...'"
+Icon=/home/armbot/armbot_docker/robox_icon.png
+Terminal=false
+Categories=Utility;
+StartupNotify=true

@@ -1,0 +1,14 @@
+[Unit]
+Description=Robox web access: VNC server for the browser page (127.0.0.1:5901 only)
+# Keep retrying until the desktop (Wayland) is up after boot/login.
+StartLimitIntervalSec=0
+
+[Service]
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStartPre=/usr/bin/test -S %t/wayland-0
+ExecStart=%h/armbot_docker/web-access/run-web-vnc.sh %h/armbot_docker/web-access/wayvnc-web.config
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

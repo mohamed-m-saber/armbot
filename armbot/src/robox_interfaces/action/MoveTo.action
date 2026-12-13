@@ -1,0 +1,14 @@
+# Move the gripper point (MoveIt frame "ik_frame") to a position, planned by MoveIt.
+# position: metres, in the "world" frame
+geometry_msgs/Point position
+# Wrist rotation (joint_five) in radians; NaN = keep the current wrist angle
+float64 wrist
+# Speed as a fraction of the maximum joint speed, 0 < speed <= 1 (0 = default)
+float64 speed
+---
+bool success
+string message
+# Joint angles reached (radians, joint_one ... joint_five)
+float64[] joint_positions
+---
+string status

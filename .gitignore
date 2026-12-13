@@ -1,0 +1,7 @@
+# backups (main.py.bak contains the plain OpenRouter key) — never commit
+*.bak*
+# the API key file lives only on the robot
+robot-config/openrouter_api_key
+robot-config/openrouter_model
+__pycache__/
+*.pyc

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Robox Robotic Arm
+Comment=Robox Robotic Arm GUI Application
+Exec=~/launch-robox.sh
+Icon=/home/saber/armbot/src/robox_robotic_arm_GUI/icon.png
+Terminal=false
+Categories=Development;Robotics;
+Path=~/armbot/src/robox_robotic_arm_GUI

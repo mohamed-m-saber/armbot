@@ -1,0 +1,8 @@
+# Set the gripper opening.
+# position: 0.0 = fully open ... 1.0 = fully closed (values in between allowed)
+float64 position
+# Seconds to take for the movement (0 = default)
+float64 duration
+---
+bool success
+string message
