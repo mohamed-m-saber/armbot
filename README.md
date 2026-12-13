@@ -4,6 +4,14 @@ Software for the Robox ArmBot, a desktop servo robot arm for robotics education.
 Raspberry Pi inside a Docker container (ROS 2 Jazzy). A Tkinter control panel lets students drive
 the arm by hand, by joystick, by hand gestures, by colour and QR-code vision, or by talking to it.
 
+<p>
+  <img src="docs/armbot.jpg" width="42%" alt="ArmBot robot arm">
+  <img src="docs/armbot_sorting.jpg" width="56%" alt="ArmBot sorting coloured cubes into bins">
+</p>
+
+▶️ **Video:** [ArmBot: educational robot arm for ROS 2, computer vision and human-AI interaction](https://www.youtube.com/watch?v=SC0Frqn6KsY)
+· [Product page](https://robox-industries.com/products/armbot-pi)
+
 ## Features
 
 - **ROS 2 Jazzy workspace** ([armbot/src](armbot/src)):
