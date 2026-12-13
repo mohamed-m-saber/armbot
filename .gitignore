@@ -5,3 +5,7 @@ robot-config/openrouter_api_key
 robot-config/openrouter_model
 __pycache__/
 *.pyc
+build/
+install/
+log/
+_tts_tmp*
